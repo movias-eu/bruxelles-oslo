@@ -1,0 +1,86 @@
+@prefix LinkDirectionValue: <http://inspire.ec.europa.eu/codelist/LinkDirectionValue/> .
+@prefix VkmMeetInstrumentType: <https://data.vlaanderen.be/id/concept/VkmMeetInstrumentType/> .
+@prefix VkmVerkeersKenmerkType: <https://data.vlaanderen.be/id/concept/VkmVerkeersKenmerkType/> .
+@prefix VkmVoertuigType: <https://data.vlaanderen.be/id/concept/VkmVoertuigType/> .
+@prefix cdt: <https://w3id.org/cdt/> .
+@prefix ex: <http://example.org/id/measurement/> .
+@prefix impl: <https://implementatie.data.vlaanderen.be/ns/vsds-verkeersmetingen#> .
+@prefix iso19103-uom: <http://def.isotc211.org/iso19103/2005/UnitsOfMeasure#> .
+@prefix iso19156-me: <http://def.isotc211.org/iso19156/2011/Measurement#> .
+@prefix iso19156-ob: <http://def.isotc211.org/iso19156/2011/Observation#> .
+@prefix loc: <http://example.org/id/measureLocation/> .
+@prefix schema1: <http://schema.org/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix terms: <http://purl.org/dc/terms/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix verkeer: <https://data.vlaanderen.be/ns/verkeersmetingen#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ARL_103-tlc-aantal-20260313T115800Z a verkeer:Verkeersmeting,
+        impl:Verkeerstelling ;
+    iso19156-ob:OM_Observation.phenomenonTime [ a time:TemporalEntity ;
+            time:hasBeginning [ a time:Instant ;
+                    time:inXSDDateTimeStamp "2026-03-13T12:58:00+01:00"^^xsd:dateTimeStamp ] ;
+            time:hasEnd [ a time:Instant ;
+                    time:inXSDDateTimeStamp "2026-03-13T12:59:00+01:00"^^xsd:dateTimeStamp ] ] ;
+    sosa:madeBySensor [ a sosa:Sensor ;
+            terms:type VkmMeetInstrumentType:standaard_Camera ] ;
+    verkeer:geobserveerdObject loc:ARL_103 ;
+    impl:Verkeerstelling.geobserveerdKenmerk [ a impl:Verkeerstellingkenmerk ;
+            verkeer:voertuigType VkmVoertuigType:auto ;
+            impl:Verkeerstellingkenmerk.kenmerktype VkmVerkeersKenmerkType:aantal ;
+            impl:Verkeerstellingkenmerk.meetrichting LinkDirectionValue:inOppositeDirection ] ;
+    impl:Verkeerstelling.tellingresultaat 8e+00 .
+
+ex:ARL_103-tlc-aantal-20260313T115900Z a verkeer:Verkeersmeting,
+        impl:Verkeerstelling ;
+    iso19156-ob:OM_Observation.phenomenonTime [ a time:TemporalEntity ;
+            time:hasBeginning [ a time:Instant ;
+                    time:inXSDDateTimeStamp "2026-03-13T12:59:00+01:00"^^xsd:dateTimeStamp ] ;
+            time:hasEnd [ a time:Instant ;
+                    time:inXSDDateTimeStamp "2026-03-13T13:00:00+01:00"^^xsd:dateTimeStamp ] ] ;
+    sosa:madeBySensor [ a sosa:Sensor ;
+            terms:type VkmMeetInstrumentType:standaard_Camera ] ;
+    verkeer:geobserveerdObject loc:ARL_103 ;
+    impl:Verkeerstelling.geobserveerdKenmerk [ a impl:Verkeerstellingkenmerk ;
+            verkeer:voertuigType VkmVoertuigType:auto ;
+            impl:Verkeerstellingkenmerk.kenmerktype VkmVerkeersKenmerkType:aantal ;
+            impl:Verkeerstellingkenmerk.meetrichting LinkDirectionValue:inOppositeDirection ] ;
+    impl:Verkeerstelling.tellingresultaat 8e+00 .
+
+ex:ARL_103-tlc-tijdsgemiddelde_snelheid-20260313T115800Z a verkeer:Verkeersmeting,
+        impl:Verkeerssnelheidsmeting ;
+    iso19156-me:OM_Measurement.result [ a iso19103-uom:Measure ;
+            schema1:unitCode "km/h"^^cdt:ucumunit ;
+            schema1:value 2.75e+01 ] ;
+    iso19156-ob:OM_Observation.phenomenonTime [ a time:TemporalEntity ;
+            time:hasBeginning [ a time:Instant ;
+                    time:inXSDDateTimeStamp "2026-03-13T12:58:00+01:00"^^xsd:dateTimeStamp ] ;
+            time:hasEnd [ a time:Instant ;
+                    time:inXSDDateTimeStamp "2026-03-13T12:59:00+01:00"^^xsd:dateTimeStamp ] ] ;
+    sosa:madeBySensor [ a sosa:Sensor ;
+            terms:type VkmMeetInstrumentType:standaard_Camera ] ;
+    verkeer:geobserveerdObject loc:ARL_103 ;
+    impl:Verkeerssnelheidsmeting.geobserveerdKenmerk [ a impl:Verkeerssnelheidsmetingkenmerk ;
+            verkeer:voertuigType VkmVoertuigType:auto ;
+            impl:Verkeerssnelheidsmetingkenmerk.kenmerktype VkmVerkeersKenmerkType:tijdsgemiddelde_snelheid ;
+            impl:Verkeerssnelheidsmetingkenmerk.meetrichting LinkDirectionValue:inOppositeDirection ] .
+
+ex:ARL_103-tlc-tijdsgemiddelde_snelheid-20260313T115900Z a verkeer:Verkeersmeting,
+        impl:Verkeerssnelheidsmeting ;
+    iso19156-me:OM_Measurement.result [ a iso19103-uom:Measure ;
+            schema1:unitCode "km/h"^^cdt:ucumunit ;
+            schema1:value 3.08e+01 ] ;
+    iso19156-ob:OM_Observation.phenomenonTime [ a time:TemporalEntity ;
+            time:hasBeginning [ a time:Instant ;
+                    time:inXSDDateTimeStamp "2026-03-13T12:59:00+01:00"^^xsd:dateTimeStamp ] ;
+            time:hasEnd [ a time:Instant ;
+                    time:inXSDDateTimeStamp "2026-03-13T13:00:00+01:00"^^xsd:dateTimeStamp ] ] ;
+    sosa:madeBySensor [ a sosa:Sensor ;
+            terms:type VkmMeetInstrumentType:standaard_Camera ] ;
+    verkeer:geobserveerdObject loc:ARL_103 ;
+    impl:Verkeerssnelheidsmeting.geobserveerdKenmerk [ a impl:Verkeerssnelheidsmetingkenmerk ;
+            verkeer:voertuigType VkmVoertuigType:auto ;
+            impl:Verkeerssnelheidsmetingkenmerk.kenmerktype VkmVerkeersKenmerkType:tijdsgemiddelde_snelheid ;
+            impl:Verkeerssnelheidsmetingkenmerk.meetrichting LinkDirectionValue:inOppositeDirection ] .
+
