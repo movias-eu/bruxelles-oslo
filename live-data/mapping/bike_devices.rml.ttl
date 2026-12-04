@@ -16,7 +16,7 @@
 @prefix dv-weg:      <https://data.vlaanderen.be/ns/weg#> .
 @prefix dv-netwerk:  <https://data.vlaanderen.be/ns/netwerk#> .
 @prefix iso-sp:      <http://def.isotc211.org/iso19156/2011/SamplingPoint#> .
-@prefix iso19103-mp: <http://def.isotc211.org/iso19103/2005/MeasureProfile#> .
+@prefix iso19103-mp: <http://def.isotc211.org/iso19103/2015/MeasureTypes#> .
 @prefix schema:      <http://schema.org/> .
 @prefix cdt:         <https://w3id.org/cdt/> .
 @prefix geo:         <http://www.opengis.net/ont/geosparql#> .
@@ -99,7 +99,7 @@
 
 <#BeginKnoop>
     rml:logicalSource [ rml:source "SOURCE.json" ; rml:referenceFormulation ql:JSONPath ; rml:iterator "$.measurements[*]" ] ;
-    rr:subjectMap [ rr:template "beginknoop/{name}" ; rr:termType rr:BlankNode ; rr:class dv-netwerk:Knoop ] ;
+    rr:subjectMap [ rr:template "beginknoop/{name}" ; rr:termType rr:BlankNode ; rr:class dv-weg:Wegknoop ] ;
     rr:predicateObjectMap [
         rr:predicate dv-netwerk:Knoop.geometrie ;
         rr:objectMap [ rr:parentTriplesMap <#BeginKnoopGeom> ;
@@ -116,7 +116,7 @@
 
 <#EindKnoop>
     rml:logicalSource [ rml:source "SOURCE.json" ; rml:referenceFormulation ql:JSONPath ; rml:iterator "$.measurements[*]" ] ;
-    rr:subjectMap [ rr:template "eindknoop/{name}" ; rr:termType rr:BlankNode ; rr:class dv-netwerk:Knoop ] ;
+    rr:subjectMap [ rr:template "eindknoop/{name}" ; rr:termType rr:BlankNode ; rr:class dv-weg:Wegknoop ] ;
     rr:predicateObjectMap [
         rr:predicate dv-netwerk:Knoop.geometrie ;
         rr:objectMap [ rr:parentTriplesMap <#EindKnoopGeom> ;

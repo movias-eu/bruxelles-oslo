@@ -47,7 +47,7 @@ OSLO_PREFIXES = {
     "impl": "https://implementatie.data.vlaanderen.be/ns/vsds-verkeersmetingen#",
     "dv-weg": "https://data.vlaanderen.be/ns/weg#",
     "dv-netwerk": "https://data.vlaanderen.be/ns/netwerk#",
-    "iso-mp": "http://def.isotc211.org/iso19103/2005/MeasureProfile#",
+    "iso-mp": "http://def.isotc211.org/iso19103/2015/MeasureTypes#",
     "schema": "http://schema.org/",
     "cdt": "https://w3id.org/cdt/",
     "LinkDirectionValue": "http://inspire.ec.europa.eu/codelist/LinkDirectionValue/",
