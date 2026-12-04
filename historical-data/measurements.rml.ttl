@@ -20,7 +20,8 @@
 @prefix verkeer: <https://data.vlaanderen.be/ns/verkeersmetingen#> .
 @prefix impl:    <https://implementatie.data.vlaanderen.be/ns/vsds-verkeersmetingen#> .
 @prefix iso19156-ob: <http://def.isotc211.org/iso19156/2011/Observation#> .
-@prefix iso19103-mp: <http://def.isotc211.org/iso19103/2005/MeasureProfile#> .
+@prefix iso19156-me: <http://def.isotc211.org/iso19156/2011/Measurement#> .
+@prefix iso19103-uom: <http://def.isotc211.org/iso19103/2005/UnitsOfMeasure#> .
 @prefix sosa:    <http://www.w3.org/ns/sosa/> .
 @prefix terms:   <http://purl.org/dc/terms/> .
 @prefix schema:  <http://schema.org/> .
@@ -101,16 +102,16 @@
         rr:objectMap [ rr:parentTriplesMap <#KenmerkSpeed> ;
             rr:joinCondition [ rr:child "rowId" ; rr:parent "rowId" ] ]
     ] ;
-    # speed result: a Speed measure in km/h (OM_Observation.result).
+    # speed result: a Measure in km/h (OM_Measurement.result).
     rr:predicateObjectMap [
-        rr:predicate iso19156-ob:OM_Observation.result ;
+        rr:predicate iso19156-me:OM_Measurement.result ;
         rr:objectMap [ rr:parentTriplesMap <#SpeedResult> ;
             rr:joinCondition [ rr:child "rowId" ; rr:parent "rowId" ] ]
     ] .
 
 <#SpeedResult>
     rml:logicalSource [ rml:source "SOURCE.json" ; rml:referenceFormulation ql:JSONPath ; rml:iterator "$.speeds[*]" ] ;
-    rr:subjectMap [ rr:template "speedresult/{rowId}" ; rr:termType rr:BlankNode ; rr:class iso19103-mp:Speed ] ;
+    rr:subjectMap [ rr:template "speedresult/{rowId}" ; rr:termType rr:BlankNode ; rr:class iso19103-uom:Measure ] ;
     rr:predicateObjectMap [
         rr:predicate schema:unitCode ;
         rr:objectMap [ rr:constant "km/h" ; rr:datatype cdt:ucumunit ]

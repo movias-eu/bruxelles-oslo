@@ -19,7 +19,8 @@ pipeline as `django/` and `historical-data/`.
 observations:
 - **volume → aantal** as `impl:Verkeerstelling` (`tellingresultaat`)
 - **speed → tijdsgemiddelde_snelheid** as `impl:Verkeerssnelheidsmeting`
-  (`OM_Observation.result` → `iso19103-mp:Speed`, km/h)
+  (`OM_Measurement.result` → `iso19103-uom:Measure`, km/h, as the OSLO
+  implementation model prescribes)
 
 The temporal entity carries explicit **begin + end instants** (`time:hasBeginning`
 / `time:hasEnd`, no duration). The feeds give times without an offset: local

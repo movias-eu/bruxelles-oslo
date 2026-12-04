@@ -21,7 +21,7 @@
 @prefix iso-sp:     <http://def.isotc211.org/iso19156/2011/SamplingPoint#> .
 @prefix geo:        <http://www.opengis.net/ont/geosparql#> .
 @prefix sf:         <http://www.opengis.net/ont/sf#> .
-@prefix iso-mp:     <http://def.isotc211.org/iso19103/2005/MeasureProfile#> .
+@prefix iso-mp:     <http://def.isotc211.org/iso19103/2015/MeasureTypes#> .
 @prefix schema:     <http://schema.org/> .
 @prefix cdt:        <https://w3id.org/cdt/> .
 @prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
@@ -174,7 +174,7 @@
 
 <#BeginKnoop>
     rml:logicalSource [ rml:source "SOURCE.json" ; rml:referenceFormulation ql:JSONPath ; rml:iterator "$.segmentMatches[*]" ] ;
-    rr:subjectMap [ rr:template "beginknoop/{matchId}" ; rr:termType rr:BlankNode ; rr:class dv-netwerk:Knoop ] ;
+    rr:subjectMap [ rr:template "beginknoop/{matchId}" ; rr:termType rr:BlankNode ; rr:class dv-weg:Wegknoop ] ;
     rr:predicateObjectMap [
         rr:predicate dv-netwerk:Knoop.geometrie ;
         rr:objectMap [ rr:parentTriplesMap <#BeginKnoopGeom> ;
@@ -191,7 +191,7 @@
 
 <#EindKnoop>
     rml:logicalSource [ rml:source "SOURCE.json" ; rml:referenceFormulation ql:JSONPath ; rml:iterator "$.segmentMatches[*]" ] ;
-    rr:subjectMap [ rr:template "eindknoop/{matchId}" ; rr:termType rr:BlankNode ; rr:class dv-netwerk:Knoop ] ;
+    rr:subjectMap [ rr:template "eindknoop/{matchId}" ; rr:termType rr:BlankNode ; rr:class dv-weg:Wegknoop ] ;
     rr:predicateObjectMap [
         rr:predicate dv-netwerk:Knoop.geometrie ;
         rr:objectMap [ rr:parentTriplesMap <#EindKnoopGeom> ;
