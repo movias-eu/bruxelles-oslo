@@ -16,8 +16,9 @@ FOI_COUNT = "aantal"
 FOI_SPEED = "tijdsgemiddelde_snelheid"
 
 # Per-feed OSLO codelist values (from traffic_counts_codelist_mapping.md).
-SENSOR = {"tlc": "standaard_Camera", "dai": "standaard_Camera", "bike_live": "glasvezel"}
-VEHICLE = {"tlc": "auto", "dai": "auto", "bike_live": "fiets"}
+SENSOR = {"tlc": "standaard_Camera", "dai": "standaard_Camera",
+          "bike_live": "glasvezel", "bike_summary": "glasvezel"}
+VEHICLE = {"tlc": "auto", "dai": "auto", "bike_live": "fiets", "bike_summary": "fiets"}
 
 # INSPIRE LinkDirectionValue local names accepted as a traverse direction.
 LINK_DIRECTIONS = ("inDirection", "inOppositeDirection", "bothDirections")
@@ -47,6 +48,37 @@ def brussels_utc_offset(local_dt):
     start = datetime.combine(_last_sunday(local_dt.year, 3), time(3))
     end = datetime.combine(_last_sunday(local_dt.year, 10), time(3))
     return timedelta(hours=2) if start <= local_dt < end else timedelta(hours=1)
+
+
+def brussels_now():
+    """The current naive Brussels wall-clock time."""
+    utc = datetime.utcnow().replace(microsecond=0)
+    summer = utc + timedelta(hours=2)
+    return summer if brussels_utc_offset(summer) == timedelta(hours=2) else utc + timedelta(hours=1)
+
+
+def brussels_offset_at_utc(utc_dt):
+    """Naive UTC datetime -> the Brussels UTC offset in effect at that instant.
+
+    Exact, also in the hour that occurs twice locally in October: summer time
+    runs from the last Sunday of March 01:00 UTC to the last Sunday of October
+    01:00 UTC.
+    """
+    start = datetime.combine(_last_sunday(utc_dt.year, 3), time(1))
+    end = datetime.combine(_last_sunday(utc_dt.year, 10), time(1))
+    return timedelta(hours=2) if start <= utc_dt < end else timedelta(hours=1)
+
+
+def ids_from_utc(utc_dt):
+    """Naive UTC datetime -> (ISO string in Brussels time with offset, UTC id).
+
+    Like ids(), for feeds that deliver UTC: '2026-02-15T07:00:00Z' gives
+    ('2026-02-15T08:00:00+01:00', '20260215T070000Z').
+    """
+    offset = brussels_offset_at_utc(utc_dt)
+    hours, rest = divmod(int(offset.total_seconds()), 3600)
+    iso = f"{(utc_dt + offset).strftime('%Y-%m-%dT%H:%M:%S')}+{hours:02d}:{rest // 60:02d}"
+    return iso, utc_dt.strftime("%Y%m%dT%H%M%SZ")
 
 
 def ids(dt):
@@ -92,10 +124,11 @@ def warn(msg):
 
 
 # --- Detector -> traverse -----------------------------------------------------
-# The live TLC/DAI feeds report per detector (one lane). OSLO publishes
-# cross-section counts (doorsnedetellingen) per traverse, so each detector is
-# mapped to its traverse with the client's UCComptageDetectorTraverse table,
-# exported to CSV by `django/manage.py export_live_traverse_map`.
+# The live TLC/DAI feeds report per detector (one lane), bike_summary per track
+# of a bike counter. OSLO publishes cross-section counts (doorsnedetellingen)
+# per traverse, so each detector is mapped to its traverse with the client's
+# UCComptageDetectorTraverse table, exported to CSV by
+# `django/manage.py export_live_traverse_map`.
 
 class TraverseMap:
     """Detector <-> traverse links, plus each traverse's direction.
@@ -130,10 +163,11 @@ class TraverseMap:
             return cls(csv.DictReader(f))
 
 
-def aggregate_by_traverse(feed, readings, traverse_map):
+def aggregate_by_traverse(feed, readings, traverse_map, utc=False):
     """Per-detector readings -> per-traverse count and speed rows.
 
-    ``readings``: dicts with detector, start, end (naive datetimes), count
+    ``readings``: dicts with detector, start, end (naive datetimes: local
+    Brussels time, or UTC when ``utc`` is true), count
     (float or None) and speed (km/h, float or None; negative = invalid).
 
     Per traverse and time window:
@@ -167,8 +201,9 @@ def aggregate_by_traverse(feed, readings, traverse_map):
             incomplete.add(trav)
             continue
         total = sum(r["count"] for r in counted.values())
-        start_iso, start_id = ids(start)
-        end_iso, _ = ids(end)
+        to_ids = ids_from_utc if utc else ids
+        start_iso, start_id = to_ids(start)
+        end_iso, _ = to_ids(end)
         direction = traverse_map.direction_of.get(trav)
         subj = f"{trav}-{feed}"
         rows.append(row(feed, trav, f"{subj}-{FOI_COUNT}-{start_id}", FOI_COUNT,
