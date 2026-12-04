@@ -27,16 +27,18 @@ and CB1101_inner_ring (one direction).
 - count = `count` (equals the sum of classesCount); speed = `averageSpeed`
   (km/h), absent when nothing passed. classesCount and averageTemperature have
   no OSLO mapping and are dropped.
-- start / end are taken as local Brussels time, like bike_live. To confirm:
-  the 15/02 sample runs from 14/02 23:00 to 15/02 22:45, which would also fit
-  UTC.
+- start / end are UTC: the 15/02 sample runs from 14/02 23:00 to 15/02 22:45,
+  the local day 15/02 written in UTC. They are published in Brussels time with
+  the offset in effect (14/02 23:00 -> 2026-02-15T00:00:00+01:00).
 - Periods that end after the current time are skipped, so a period that is
   still running never gets published.
 """
 import json
 import sys
 
-from util import aggregate_by_traverse, brussels_now, parse_ts
+from datetime import datetime
+
+from util import aggregate_by_traverse, parse_ts
 
 FEED = "bike_summary"
 _TS = "%d/%m/%Y %H:%M:%S"   # "14/02/2026 23:15:00"
@@ -52,10 +54,10 @@ def _number(value):
 def preprocess(text, traverse_map, now=None):
     """bike_summary JSON text -> list of per-traverse measurement rows.
 
-    ``now`` (naive local Brussels time, default: the current time) is the
-    cut-off: periods ending after it are still running and are skipped.
+    ``now`` (naive UTC, default: the current time) is the cut-off: periods
+    ending after it are still running and are skipped.
     """
-    now = now or brussels_now()
+    now = now or datetime.utcnow().replace(microsecond=0)
     readings = []
     running = 0
     for dev in json.loads(text):
@@ -80,6 +82,6 @@ def preprocess(text, traverse_map, now=None):
                     "speed": _number(d.get("averageSpeed")),
                 })
     if running:
-        print(f"{FEED}: skipped {running} period(s) that end after {now}",
+        print(f"{FEED}: skipped {running} period(s) that end after {now} UTC",
               file=sys.stderr)
-    return aggregate_by_traverse(FEED, readings, traverse_map)
+    return aggregate_by_traverse(FEED, readings, traverse_map, utc=True)

@@ -22,8 +22,8 @@ observations:
   (`OM_Observation.result` → `iso19103-mp:Speed`, km/h)
 
 The temporal entity carries explicit **begin + end instants** (`time:hasBeginning`
-/ `time:hasEnd`, no duration). The feeds give local Brussels time without an
-offset; every instant is published with the offset in effect (`+01:00` /
+/ `time:hasEnd`, no duration). The feeds give times without an offset: local
+Brussels time, except bike_summary, which is UTC. Every instant is published with the offset in effect (`+01:00` /
 `+02:00`, typed `xsd:dateTimeStamp`), and measurement IRIs use the UTC time so
 they stay unique across the October clock change:
 - **tlc** — `from_timestamp` / `to_timestamp` (both in the data).
@@ -31,7 +31,8 @@ they stay unique across the October clock change:
   `Time + PeriodSec` (end).
 - **bike_live** — three calendar-aligned cumulative counts per device; begin =
   start of the hour / day / year, end = the device `timestamp`.
-- **bike_summary** — `start` / `end` of each 15-minute period (both in the data).
+- **bike_summary** — `start` / `end` of each 15-minute period (both in the data,
+  in UTC).
 
 Per-feed specifics:
 - **tlc** — drops `validity==0` rows and occupancy; only volume + speed mapped.
@@ -149,8 +150,10 @@ A JRE must be on `PATH` (validated with OpenJDK 17).
   `bike_live` still hard-codes `bothDirections` (device totals).
 - **Local time** — TLC and DAI timestamps are local Brussels time: in the API
   snapshot fetched on 17/11 at 11:07 local time, TLC ran to 11:06 and DAI to
-  10:48, which would lie in the future as UTC. bike_summary is assumed local
-  too, but its sample of 15/02 runs from 14/02 23:00 to 15/02 22:45, which
-  would also fit UTC (the local day 15/02 written in UTC). To confirm.
+  10:48, which would lie in the future as UTC.
+- **bike_summary is UTC** — its sample of 15/02 runs from 14/02 23:00 to 15/02
+  22:45, the local day 15/02 written in UTC. Times are converted to Brussels
+  time with the offset in effect, and running periods are detected against the
+  current UTC time.
 - **DAI `<Time>`** is assumed to be the interval **start** — verify against the
   DAI spec/provider.
