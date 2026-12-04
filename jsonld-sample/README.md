@@ -73,13 +73,13 @@ points to a different IRI than the one in the data:
 
 | In the data | Why it is not an OSLO term |
 |---|---|
-| `om:OM_Observation.phenomenonTime` | The context's `Verkeersmeting.fenomeenTijd` uses `https://def.isotc211.org/...`. The data, and the Gader queries that read it, use `http://def.isotc211.org/...`. Keep `http`. |
-| `om:OM_Observation.result` (speed) | The context's `Verkeerssnelheidsmeting.resultaat` is `OM_Measurement.result`. To check against the model; not changed here. |
+| `om:OM_Observation.phenomenonTime` | The context's `Verkeersmeting.fenomeenTijd` uses `https://def.isotc211.org/...`, the only ISO IRI in the model with `https`. The data, the Telraam LDES and the Gader queries use `http://def.isotc211.org/...`. Keep `http`. |
 | `impl:Verkeerstellingkenmerk.meetrichting`, `impl:Verkeerssnelheidsmetingkenmerk.meetrichting` | Missing in OSLO: the implementation model has no meetrichting yet. It belongs on the kenmerk of the measurement and gives the direction that measurement was taken in. `weg:rijrichting` on the location says which directions are measured there: a location can be `bothDirections` while its measurements are `inDirection` and `inOppositeDirection`. Kept as is until OSLO adds the term. |
 | `time:hasBeginning`, `time:hasEnd`, `time:inXSDDateTimeStamp` | OSLO has no terms for the W3C Time ontology; its `TemporeleEntiteit` is a placeholder (`http://fixme.com#...`). |
 | `schema:value`, `schema:unitCode` | No terms in the context. |
 | `dcterms:type` (sensor type) | No term for it. |
-| `netwerk:Knoop`, `sf:LineString` | The context has `Wegknoop` (`weg:Wegknoop`) and `Lijnstring` (another LineString IRI). |
+| `uom:Measure` (class of the speed result) | No term in the context; the SHACL requires this class. |
+| `sf:LineString` | The SHACL requires `sf:LineString`; the context's `Lijnstring` points to another IRI. |
 
 ## How to produce it
 

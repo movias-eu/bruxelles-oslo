@@ -5,7 +5,8 @@
 @prefix cdt: <https://w3id.org/cdt/> .
 @prefix ex: <http://example.org/id/measurement/> .
 @prefix impl: <https://implementatie.data.vlaanderen.be/ns/vsds-verkeersmetingen#> .
-@prefix iso19103-mp: <http://def.isotc211.org/iso19103/2005/MeasureProfile#> .
+@prefix iso19103-uom: <http://def.isotc211.org/iso19103/2005/UnitsOfMeasure#> .
+@prefix iso19156-me: <http://def.isotc211.org/iso19156/2011/Measurement#> .
 @prefix iso19156-ob: <http://def.isotc211.org/iso19156/2011/Observation#> .
 @prefix loc: <http://example.org/id/measureLocation/> .
 @prefix schema1: <http://schema.org/> .
@@ -49,14 +50,14 @@ ex:ARL_103-tlc-aantal-20260313T115900Z a verkeer:Verkeersmeting,
 
 ex:ARL_103-tlc-tijdsgemiddelde_snelheid-20260313T115800Z a verkeer:Verkeersmeting,
         impl:Verkeerssnelheidsmeting ;
+    iso19156-me:OM_Measurement.result [ a iso19103-uom:Measure ;
+            schema1:unitCode "km/h"^^cdt:ucumunit ;
+            schema1:value 2.75e+01 ] ;
     iso19156-ob:OM_Observation.phenomenonTime [ a time:TemporalEntity ;
             time:hasBeginning [ a time:Instant ;
                     time:inXSDDateTimeStamp "2026-03-13T12:58:00+01:00"^^xsd:dateTimeStamp ] ;
             time:hasEnd [ a time:Instant ;
                     time:inXSDDateTimeStamp "2026-03-13T12:59:00+01:00"^^xsd:dateTimeStamp ] ] ;
-    iso19156-ob:OM_Observation.result [ a iso19103-mp:Speed ;
-            schema1:unitCode "km/h"^^cdt:ucumunit ;
-            schema1:value 2.75e+01 ] ;
     sosa:madeBySensor [ a sosa:Sensor ;
             terms:type VkmMeetInstrumentType:standaard_Camera ] ;
     verkeer:geobserveerdObject loc:ARL_103 ;
@@ -67,14 +68,14 @@ ex:ARL_103-tlc-tijdsgemiddelde_snelheid-20260313T115800Z a verkeer:Verkeersmetin
 
 ex:ARL_103-tlc-tijdsgemiddelde_snelheid-20260313T115900Z a verkeer:Verkeersmeting,
         impl:Verkeerssnelheidsmeting ;
+    iso19156-me:OM_Measurement.result [ a iso19103-uom:Measure ;
+            schema1:unitCode "km/h"^^cdt:ucumunit ;
+            schema1:value 3.08e+01 ] ;
     iso19156-ob:OM_Observation.phenomenonTime [ a time:TemporalEntity ;
             time:hasBeginning [ a time:Instant ;
                     time:inXSDDateTimeStamp "2026-03-13T12:59:00+01:00"^^xsd:dateTimeStamp ] ;
             time:hasEnd [ a time:Instant ;
                     time:inXSDDateTimeStamp "2026-03-13T13:00:00+01:00"^^xsd:dateTimeStamp ] ] ;
-    iso19156-ob:OM_Observation.result [ a iso19103-mp:Speed ;
-            schema1:unitCode "km/h"^^cdt:ucumunit ;
-            schema1:value 3.08e+01 ] ;
     sosa:madeBySensor [ a sosa:Sensor ;
             terms:type VkmMeetInstrumentType:standaard_Camera ] ;
     verkeer:geobserveerdObject loc:ARL_103 ;

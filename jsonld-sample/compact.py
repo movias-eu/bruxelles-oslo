@@ -32,7 +32,7 @@ LOCAL_CONTEXT = {
     "impl": "https://implementatie.data.vlaanderen.be/ns/vsds-verkeersmetingen#",
     "verkeer": "https://data.vlaanderen.be/ns/verkeersmetingen#",
     "om": "http://def.isotc211.org/iso19156/2011/Observation#",
-    "mp": "http://def.isotc211.org/iso19103/2005/MeasureProfile#",
+    "uom": "http://def.isotc211.org/iso19103/2005/UnitsOfMeasure#",
     "time": "http://www.w3.org/2006/time#",
     "sosa": "http://www.w3.org/ns/sosa/",
     "dcterms": "http://purl.org/dc/terms/",

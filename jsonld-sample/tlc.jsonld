@@ -5,7 +5,7 @@
       "impl": "https://implementatie.data.vlaanderen.be/ns/vsds-verkeersmetingen#",
       "verkeer": "https://data.vlaanderen.be/ns/verkeersmetingen#",
       "om": "http://def.isotc211.org/iso19156/2011/Observation#",
-      "mp": "http://def.isotc211.org/iso19103/2005/MeasureProfile#",
+      "uom": "http://def.isotc211.org/iso19103/2005/UnitsOfMeasure#",
       "time": "http://www.w3.org/2006/time#",
       "sosa": "http://www.w3.org/ns/sosa/",
       "dcterms": "http://purl.org/dc/terms/",
@@ -112,6 +112,17 @@
         "Verkeersmeting",
         "Verkeerssnelheidsmeting"
       ],
+      "Verkeerssnelheidsmeting.resultaat": {
+        "@type": "uom:Measure",
+        "schema:unitCode": {
+          "@type": "cdt:ucumunit",
+          "@value": "km/h"
+        },
+        "schema:value": {
+          "@type": "xsd:double",
+          "@value": 27.5
+        }
+      },
       "om:OM_Observation.phenomenonTime": {
         "@type": "time:TemporalEntity",
         "time:hasBeginning": {
@@ -127,17 +138,6 @@
             "@type": "xsd:dateTimeStamp",
             "@value": "2026-03-13T12:59:00+01:00"
           }
-        }
-      },
-      "om:OM_Observation.result": {
-        "@type": "mp:Speed",
-        "schema:unitCode": {
-          "@type": "cdt:ucumunit",
-          "@value": "km/h"
-        },
-        "schema:value": {
-          "@type": "xsd:double",
-          "@value": 27.5
         }
       },
       "Verkeersmeting.uitgevoerdMet": {
@@ -164,6 +164,17 @@
         "Verkeersmeting",
         "Verkeerssnelheidsmeting"
       ],
+      "Verkeerssnelheidsmeting.resultaat": {
+        "@type": "uom:Measure",
+        "schema:unitCode": {
+          "@type": "cdt:ucumunit",
+          "@value": "km/h"
+        },
+        "schema:value": {
+          "@type": "xsd:double",
+          "@value": 30.8
+        }
+      },
       "om:OM_Observation.phenomenonTime": {
         "@type": "time:TemporalEntity",
         "time:hasBeginning": {
@@ -179,17 +190,6 @@
             "@type": "xsd:dateTimeStamp",
             "@value": "2026-03-13T13:00:00+01:00"
           }
-        }
-      },
-      "om:OM_Observation.result": {
-        "@type": "mp:Speed",
-        "schema:unitCode": {
-          "@type": "cdt:ucumunit",
-          "@value": "km/h"
-        },
-        "schema:value": {
-          "@type": "xsd:double",
-          "@value": 30.8
         }
       },
       "Verkeersmeting.uitgevoerdMet": {

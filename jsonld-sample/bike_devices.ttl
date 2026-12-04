@@ -5,7 +5,7 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix impl: <https://implementatie.data.vlaanderen.be/ns/vsds-verkeersmetingen#> .
 @prefix iso-sp: <http://def.isotc211.org/iso19156/2011/SamplingPoint#> .
-@prefix iso19103-mp: <http://def.isotc211.org/iso19103/2005/MeasureProfile#> .
+@prefix iso19103-mp: <http://def.isotc211.org/iso19103/2015/MeasureTypes#> .
 @prefix loc: <http://example.org/id/measureLocation/> .
 @prefix schema1: <http://schema.org/> .
 @prefix sf: <http://www.opengis.net/ont/sf#> .
@@ -20,10 +20,10 @@ loc:CEK049 a verkeer:Verkeersmeetpunt ;
             impl:Rijrichting.netwerkreferentieelement [ a dv-weg:Wegsegment ;
                     dv-netwerk:Link.geometriemiddellijn [ a sf:LineString ;
                             geo:asWKT "LINESTRING(4.3935 50.8239, 4.393893 50.82448, 4.3943 50.8251)"^^geo:wktLiteral ] ;
-                    dv-netwerk:beginknoop [ a dv-netwerk:Knoop ;
+                    dv-netwerk:beginknoop [ a dv-weg:Wegknoop ;
                             dv-netwerk:Knoop.geometrie [ a sf:Point ;
                                     geo:asWKT "POINT(4.3935 50.8239)"^^geo:wktLiteral ] ] ;
-                    dv-netwerk:eindknoop [ a dv-netwerk:Knoop ;
+                    dv-netwerk:eindknoop [ a dv-weg:Wegknoop ;
                             dv-netwerk:Knoop.geometrie [ a sf:Point ;
                                     geo:asWKT "POINT(4.3943 50.8251)"^^geo:wktLiteral ] ] ] ] ;
     impl:Verkeersmeetpunt.verkeersmeetpuntnetwerkreferentie [ a dv-netwerk:Puntreferentie ;
