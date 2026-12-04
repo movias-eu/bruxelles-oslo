@@ -1,0 +1,33 @@
+@prefix LinkDirectionValue: <http://inspire.ec.europa.eu/codelist/LinkDirectionValue/> .
+@prefix cdt: <https://w3id.org/cdt/> .
+@prefix dv-netwerk: <https://data.vlaanderen.be/ns/netwerk#> .
+@prefix dv-weg: <https://data.vlaanderen.be/ns/weg#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix impl: <https://implementatie.data.vlaanderen.be/ns/vsds-verkeersmetingen#> .
+@prefix iso-sp: <http://def.isotc211.org/iso19156/2011/SamplingPoint#> .
+@prefix iso19103-mp: <http://def.isotc211.org/iso19103/2005/MeasureProfile#> .
+@prefix loc: <http://example.org/id/measureLocation/> .
+@prefix schema1: <http://schema.org/> .
+@prefix sf: <http://www.opengis.net/ont/sf#> .
+@prefix verkeer: <https://data.vlaanderen.be/ns/verkeersmetingen#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+loc:CEK049 a verkeer:Verkeersmeetpunt ;
+    iso-sp:SF_SamplingPoint.shape [ a sf:Point ;
+            geo:asWKT "POINT(4.393893 50.82448)"^^geo:wktLiteral ] ;
+    verkeer:bemonsterdObject [ a dv-weg:Rijrichting ;
+            dv-weg:rijrichting LinkDirectionValue:bothDirections ;
+            impl:Rijrichting.netwerkreferentieelement [ a dv-weg:Wegsegment ;
+                    dv-netwerk:Link.geometriemiddellijn [ a sf:LineString ;
+                            geo:asWKT "LINESTRING(4.3935 50.8239, 4.393893 50.82448, 4.3943 50.8251)"^^geo:wktLiteral ] ;
+                    dv-netwerk:beginknoop [ a dv-netwerk:Knoop ;
+                            dv-netwerk:Knoop.geometrie [ a sf:Point ;
+                                    geo:asWKT "POINT(4.3935 50.8239)"^^geo:wktLiteral ] ] ;
+                    dv-netwerk:eindknoop [ a dv-netwerk:Knoop ;
+                            dv-netwerk:Knoop.geometrie [ a sf:Point ;
+                                    geo:asWKT "POINT(4.3943 50.8251)"^^geo:wktLiteral ] ] ] ] ;
+    impl:Verkeersmeetpunt.verkeersmeetpuntnetwerkreferentie [ a dv-netwerk:Puntreferentie ;
+            dv-netwerk:Puntreferentie.opPositie [ a iso19103-mp:Length ;
+                    schema1:unitCode "m"^^cdt:ucumunit ;
+                    schema1:value 5.078951e+01 ] ] .
+

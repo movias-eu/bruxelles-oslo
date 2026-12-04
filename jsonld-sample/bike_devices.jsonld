@@ -1,0 +1,87 @@
+{
+  "@context": [
+    "https://implementatie.data.vlaanderen.be/doc/implementatiemodel/verkeersmetingen/context/Verkeersmetingen-im.jsonld",
+    {
+      "impl": "https://implementatie.data.vlaanderen.be/ns/vsds-verkeersmetingen#",
+      "verkeer": "https://data.vlaanderen.be/ns/verkeersmetingen#",
+      "om": "http://def.isotc211.org/iso19156/2011/Observation#",
+      "mp": "http://def.isotc211.org/iso19103/2005/MeasureProfile#",
+      "time": "http://www.w3.org/2006/time#",
+      "sosa": "http://www.w3.org/ns/sosa/",
+      "dcterms": "http://purl.org/dc/terms/",
+      "schema": "http://schema.org/",
+      "cdt": "https://w3id.org/cdt/",
+      "xsd": "http://www.w3.org/2001/XMLSchema#",
+      "geo": "http://www.opengis.net/ont/geosparql#",
+      "sf": "http://www.opengis.net/ont/sf#",
+      "netwerk": "https://data.vlaanderen.be/ns/netwerk#",
+      "linkdirection": "http://inspire.ec.europa.eu/codelist/LinkDirectionValue/",
+      "kenmerktype": "https://data.vlaanderen.be/id/concept/VkmVerkeersKenmerkType/",
+      "voertuigtype": "https://data.vlaanderen.be/id/concept/VkmVoertuigType/",
+      "meetinstrumenttype": "https://data.vlaanderen.be/id/concept/VkmMeetInstrumentType/"
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "http://example.org/id/measureLocation/CEK049",
+      "@type": "Verkeersmeetpunt",
+      "Verkeersmeetpunt.geometrie": {
+        "@type": "Punt",
+        "Geometrie.wkt": {
+          "@type": "geo:wktLiteral",
+          "@value": "POINT(4.393893 50.82448)"
+        }
+      },
+      "Verkeersbemonsteringsobject.bemonsterdObject": [
+        {
+          "@type": "Rijrichting",
+          "Rijrichting.rijrichting": "linkdirection:bothDirections",
+          "Rijrichting.rijrichtingNetwerkreferentieelement": {
+            "@type": "Wegsegment",
+            "Wegsegment.geometriemiddenlijn": {
+              "@type": "sf:LineString",
+              "Geometrie.wkt": {
+                "@type": "geo:wktLiteral",
+                "@value": "LINESTRING(4.3935 50.8239, 4.393893 50.82448, 4.3943 50.8251)"
+              }
+            },
+            "Wegsegment.beginknoop": {
+              "@type": "netwerk:Knoop",
+              "Wegknoop.geometrie": {
+                "@type": "Punt",
+                "Geometrie.wkt": {
+                  "@type": "geo:wktLiteral",
+                  "@value": "POINT(4.3935 50.8239)"
+                }
+              }
+            },
+            "Wegsegment.eindknoop": {
+              "@type": "netwerk:Knoop",
+              "Wegknoop.geometrie": {
+                "@type": "Punt",
+                "Geometrie.wkt": {
+                  "@type": "geo:wktLiteral",
+                  "@value": "POINT(4.3943 50.8251)"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "Verkeersmeetpunt.verkeersmeetpuntnetwerkreferentie": {
+        "@type": "Puntreferentie",
+        "Puntreferentie.opPositie": {
+          "@type": "mp:Length",
+          "schema:unitCode": {
+            "@type": "cdt:ucumunit",
+            "@value": "m"
+          },
+          "schema:value": {
+            "@type": "xsd:double",
+            "@value": 50.78951
+          }
+        }
+      }
+    }
+  ]
+}

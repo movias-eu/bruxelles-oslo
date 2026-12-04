@@ -1,0 +1,214 @@
+{
+  "@context": [
+    "https://implementatie.data.vlaanderen.be/doc/implementatiemodel/verkeersmetingen/context/Verkeersmetingen-im.jsonld",
+    {
+      "impl": "https://implementatie.data.vlaanderen.be/ns/vsds-verkeersmetingen#",
+      "verkeer": "https://data.vlaanderen.be/ns/verkeersmetingen#",
+      "om": "http://def.isotc211.org/iso19156/2011/Observation#",
+      "mp": "http://def.isotc211.org/iso19103/2005/MeasureProfile#",
+      "time": "http://www.w3.org/2006/time#",
+      "sosa": "http://www.w3.org/ns/sosa/",
+      "dcterms": "http://purl.org/dc/terms/",
+      "schema": "http://schema.org/",
+      "cdt": "https://w3id.org/cdt/",
+      "xsd": "http://www.w3.org/2001/XMLSchema#",
+      "geo": "http://www.opengis.net/ont/geosparql#",
+      "sf": "http://www.opengis.net/ont/sf#",
+      "netwerk": "https://data.vlaanderen.be/ns/netwerk#",
+      "linkdirection": "http://inspire.ec.europa.eu/codelist/LinkDirectionValue/",
+      "kenmerktype": "https://data.vlaanderen.be/id/concept/VkmVerkeersKenmerkType/",
+      "voertuigtype": "https://data.vlaanderen.be/id/concept/VkmVoertuigType/",
+      "meetinstrumenttype": "https://data.vlaanderen.be/id/concept/VkmMeetInstrumentType/"
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "http://example.org/id/measurement/ARL_103-tlc-aantal-20260313T115800Z",
+      "@type": [
+        "Verkeersmeting",
+        "Verkeerstelling"
+      ],
+      "om:OM_Observation.phenomenonTime": {
+        "@type": "time:TemporalEntity",
+        "time:hasBeginning": {
+          "@type": "time:Instant",
+          "time:inXSDDateTimeStamp": {
+            "@type": "xsd:dateTimeStamp",
+            "@value": "2026-03-13T12:58:00+01:00"
+          }
+        },
+        "time:hasEnd": {
+          "@type": "time:Instant",
+          "time:inXSDDateTimeStamp": {
+            "@type": "xsd:dateTimeStamp",
+            "@value": "2026-03-13T12:59:00+01:00"
+          }
+        }
+      },
+      "Verkeersmeting.uitgevoerdMet": {
+        "@type": "Sensor",
+        "dcterms:type": {
+          "@id": "meetinstrumenttype:standaard_Camera"
+        }
+      },
+      "Verkeersmeting.geobserveerdObject": "http://example.org/id/measureLocation/ARL_103",
+      "Verkeerstelling.verkeerstellingGeobserveerdKenmerk": {
+        "@type": "Verkeerstellingkenmerk",
+        "Verkeerskenmerk.voertuigType": [
+          "voertuigtype:auto"
+        ],
+        "Verkeerstellingkenmerk.kenmerktype": "kenmerktype:aantal",
+        "impl:Verkeerstellingkenmerk.meetrichting": {
+          "@id": "linkdirection:inOppositeDirection"
+        }
+      },
+      "Verkeerstelling.verkeerstellingTellingresultaat": 8.0
+    },
+    {
+      "@id": "http://example.org/id/measurement/ARL_103-tlc-aantal-20260313T115900Z",
+      "@type": [
+        "Verkeersmeting",
+        "Verkeerstelling"
+      ],
+      "om:OM_Observation.phenomenonTime": {
+        "@type": "time:TemporalEntity",
+        "time:hasBeginning": {
+          "@type": "time:Instant",
+          "time:inXSDDateTimeStamp": {
+            "@type": "xsd:dateTimeStamp",
+            "@value": "2026-03-13T12:59:00+01:00"
+          }
+        },
+        "time:hasEnd": {
+          "@type": "time:Instant",
+          "time:inXSDDateTimeStamp": {
+            "@type": "xsd:dateTimeStamp",
+            "@value": "2026-03-13T13:00:00+01:00"
+          }
+        }
+      },
+      "Verkeersmeting.uitgevoerdMet": {
+        "@type": "Sensor",
+        "dcterms:type": {
+          "@id": "meetinstrumenttype:standaard_Camera"
+        }
+      },
+      "Verkeersmeting.geobserveerdObject": "http://example.org/id/measureLocation/ARL_103",
+      "Verkeerstelling.verkeerstellingGeobserveerdKenmerk": {
+        "@type": "Verkeerstellingkenmerk",
+        "Verkeerskenmerk.voertuigType": [
+          "voertuigtype:auto"
+        ],
+        "Verkeerstellingkenmerk.kenmerktype": "kenmerktype:aantal",
+        "impl:Verkeerstellingkenmerk.meetrichting": {
+          "@id": "linkdirection:inOppositeDirection"
+        }
+      },
+      "Verkeerstelling.verkeerstellingTellingresultaat": 8.0
+    },
+    {
+      "@id": "http://example.org/id/measurement/ARL_103-tlc-tijdsgemiddelde_snelheid-20260313T115800Z",
+      "@type": [
+        "Verkeersmeting",
+        "Verkeerssnelheidsmeting"
+      ],
+      "om:OM_Observation.phenomenonTime": {
+        "@type": "time:TemporalEntity",
+        "time:hasBeginning": {
+          "@type": "time:Instant",
+          "time:inXSDDateTimeStamp": {
+            "@type": "xsd:dateTimeStamp",
+            "@value": "2026-03-13T12:58:00+01:00"
+          }
+        },
+        "time:hasEnd": {
+          "@type": "time:Instant",
+          "time:inXSDDateTimeStamp": {
+            "@type": "xsd:dateTimeStamp",
+            "@value": "2026-03-13T12:59:00+01:00"
+          }
+        }
+      },
+      "om:OM_Observation.result": {
+        "@type": "mp:Speed",
+        "schema:unitCode": {
+          "@type": "cdt:ucumunit",
+          "@value": "km/h"
+        },
+        "schema:value": {
+          "@type": "xsd:double",
+          "@value": 27.5
+        }
+      },
+      "Verkeersmeting.uitgevoerdMet": {
+        "@type": "Sensor",
+        "dcterms:type": {
+          "@id": "meetinstrumenttype:standaard_Camera"
+        }
+      },
+      "Verkeersmeting.geobserveerdObject": "http://example.org/id/measureLocation/ARL_103",
+      "Verkeerssnelheidsmeting.verkeerssnelheidsmetingGeobserveerdKenmerk": {
+        "@type": "Verkeerssnelheidsmetingkenmerk",
+        "Verkeerskenmerk.voertuigType": [
+          "voertuigtype:auto"
+        ],
+        "Verkeerssnelheidsmetingkenmerk.kenmerktype": "kenmerktype:tijdsgemiddelde_snelheid",
+        "impl:Verkeerssnelheidsmetingkenmerk.meetrichting": {
+          "@id": "linkdirection:inOppositeDirection"
+        }
+      }
+    },
+    {
+      "@id": "http://example.org/id/measurement/ARL_103-tlc-tijdsgemiddelde_snelheid-20260313T115900Z",
+      "@type": [
+        "Verkeersmeting",
+        "Verkeerssnelheidsmeting"
+      ],
+      "om:OM_Observation.phenomenonTime": {
+        "@type": "time:TemporalEntity",
+        "time:hasBeginning": {
+          "@type": "time:Instant",
+          "time:inXSDDateTimeStamp": {
+            "@type": "xsd:dateTimeStamp",
+            "@value": "2026-03-13T12:59:00+01:00"
+          }
+        },
+        "time:hasEnd": {
+          "@type": "time:Instant",
+          "time:inXSDDateTimeStamp": {
+            "@type": "xsd:dateTimeStamp",
+            "@value": "2026-03-13T13:00:00+01:00"
+          }
+        }
+      },
+      "om:OM_Observation.result": {
+        "@type": "mp:Speed",
+        "schema:unitCode": {
+          "@type": "cdt:ucumunit",
+          "@value": "km/h"
+        },
+        "schema:value": {
+          "@type": "xsd:double",
+          "@value": 30.8
+        }
+      },
+      "Verkeersmeting.uitgevoerdMet": {
+        "@type": "Sensor",
+        "dcterms:type": {
+          "@id": "meetinstrumenttype:standaard_Camera"
+        }
+      },
+      "Verkeersmeting.geobserveerdObject": "http://example.org/id/measureLocation/ARL_103",
+      "Verkeerssnelheidsmeting.verkeerssnelheidsmetingGeobserveerdKenmerk": {
+        "@type": "Verkeerssnelheidsmetingkenmerk",
+        "Verkeerskenmerk.voertuigType": [
+          "voertuigtype:auto"
+        ],
+        "Verkeerssnelheidsmetingkenmerk.kenmerktype": "kenmerktype:tijdsgemiddelde_snelheid",
+        "impl:Verkeerssnelheidsmetingkenmerk.meetrichting": {
+          "@id": "linkdirection:inOppositeDirection"
+        }
+      }
+    }
+  ]
+}
