@@ -2,7 +2,7 @@
 #
 # The same mapping as tlc.rml.ttl / dai.rml.ttl, fed by preprocess/bike_summary.py.
 # count -> impl:Verkeerstelling (tellingresultaat), speed (averageSpeed) ->
-# impl:Verkeerssnelheidsmeting (OM_Observation.result, Speed km/h). Sub-maps
+# impl:Verkeerssnelheidsmeting (OM_Measurement.result, Measure in km/h). Sub-maps
 # join on measSubject (unique per measurement). sensor/vehicle are per-row
 # (glasvezel/fiets). Rows are per traverse (counter tracks summed in
 # preprocess), one per closed 15-minute period; locId is the traverse id and
@@ -15,7 +15,8 @@
 @prefix verkeer:     <https://data.vlaanderen.be/ns/verkeersmetingen#> .
 @prefix impl:        <https://implementatie.data.vlaanderen.be/ns/vsds-verkeersmetingen#> .
 @prefix iso19156-ob: <http://def.isotc211.org/iso19156/2011/Observation#> .
-@prefix iso19103-mp: <http://def.isotc211.org/iso19103/2005/MeasureProfile#> .
+@prefix iso19156-me: <http://def.isotc211.org/iso19156/2011/Measurement#> .
+@prefix iso19103-uom: <http://def.isotc211.org/iso19103/2005/UnitsOfMeasure#> .
 @prefix sosa:        <http://www.w3.org/ns/sosa/> .
 @prefix terms:       <http://purl.org/dc/terms/> .
 @prefix schema:      <http://schema.org/> .
@@ -82,7 +83,7 @@
             rr:joinCondition [ rr:child "measSubject" ; rr:parent "measSubject" ] ]
     ] ;
     rr:predicateObjectMap [
-        rr:predicate iso19156-ob:OM_Observation.result ;
+        rr:predicate iso19156-me:OM_Measurement.result ;
         rr:objectMap [ rr:parentTriplesMap <#SpeedResult> ;
             rr:joinCondition [ rr:child "measSubject" ; rr:parent "measSubject" ] ]
     ] ;
@@ -135,7 +136,7 @@
 
 <#SpeedResult>
     rml:logicalSource [ rml:source "SOURCE.json" ; rml:referenceFormulation ql:JSONPath ; rml:iterator "$.speeds[*]" ] ;
-    rr:subjectMap [ rr:template "speedresult/{measSubject}" ; rr:termType rr:BlankNode ; rr:class iso19103-mp:Speed ] ;
+    rr:subjectMap [ rr:template "speedresult/{measSubject}" ; rr:termType rr:BlankNode ; rr:class iso19103-uom:Measure ] ;
     rr:predicateObjectMap [
         rr:predicate schema:unitCode ;
         rr:objectMap [ rr:constant "km/h" ; rr:datatype cdt:ucumunit ]
