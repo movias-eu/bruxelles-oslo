@@ -71,7 +71,11 @@ ARL_103_2,ARL_103,inOppositeDirection
 Per traverse and period (a minute for tlc/dai, 15 minutes for bike_summary):
 - **count** = sum of the detector counts, published only when **every** detector
   of the traverse delivered a valid count (a partial sum would understate the
-  cross-section);
+  cross-section). Exception: the detectors in `OPTIONAL_DETECTORS`
+  (`preprocess/util.py`). Lane 2 of BAI_TD1, BAI_TD2, ROG_TD2, VLE_103 and
+  VLE_203 is in the table, but the feeds never deliver it. Brussels Mobility
+  agreed to publish these traverses with lane 1 only. A lane 2 count is added
+  when one arrives, and the run warns about it;
 - **speed** = vehicle-weighted mean of the detector speeds (the time-mean speed
   over all vehicles), published only when there were vehicles and every
   detector that counted vehicles has a valid speed;

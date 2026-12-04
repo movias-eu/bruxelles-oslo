@@ -106,6 +106,17 @@ def warn(msg):
 # UCComptageDetectorTraverse table, exported to CSV by
 # `django/manage.py export_live_traverse_map`.
 
+# Detectors a traverse may be published without. Lane 2 of these traverses is
+# linked in UCComptageDetectorTraverse, but the feeds never deliver it.
+# Brussels Mobility agreed (December 2026) to publish the traverses with lane 1
+# only and follows the missing lanes up in a dashboard. When one of them does
+# deliver a count, it is added to the sum and the run warns, so this list can
+# be reviewed.
+OPTIONAL_DETECTORS = frozenset({
+    "BAI_TD1_2", "BAI_TD2_2", "ROG_TD2_2", "VLE_103_2", "VLE_203_2",
+})
+
+
 class TraverseMap:
     """Detector <-> traverse links, plus each traverse's direction.
 
@@ -148,7 +159,9 @@ def aggregate_by_traverse(feed, readings, traverse_map):
     Per traverse and time window:
       * count = sum of the detector counts. Only published when EVERY detector
         linked to the traverse delivered a count for that window; a partial sum
-        would understate the cross-section.
+        would understate the cross-section. Detectors in OPTIONAL_DETECTORS are
+        the exception: they are added when they have a count, but their
+        traverse is also published without them.
       * speed = vehicle-weighted mean of the detector speeds, i.e. the
         time-mean speed over all vehicles that passed. Only published when the
         window has vehicles and every detector that counted vehicles has a
@@ -168,13 +181,14 @@ def aggregate_by_traverse(feed, readings, traverse_map):
         warn(f"{feed}: {len(unmapped)} detector(s) without a traverse, skipped: "
              + ", ".join(sorted(unmapped)))
 
-    rows, incomplete = [], set()
+    rows, incomplete, optional_seen = [], set(), set()
     for (trav, start, end), by_det in sorted(windows.items()):
-        expected = traverse_map.detectors_of[trav]
+        required = traverse_map.detectors_of[trav] - OPTIONAL_DETECTORS
         counted = {d: r for d, r in by_det.items() if r.get("count") is not None}
-        if set(counted) != expected:
+        if not required <= set(counted):
             incomplete.add(trav)
             continue
+        optional_seen.update(set(counted) & OPTIONAL_DETECTORS)
         total = sum(r["count"] for r in counted.values())
         start_iso, start_id = ids(start)
         end_iso, _ = ids(end)
@@ -191,4 +205,7 @@ def aggregate_by_traverse(feed, readings, traverse_map):
     if incomplete:
         warn(f"{feed}: skipped windows with missing detectors for {len(incomplete)} "
              "traverse(s): " + ", ".join(sorted(incomplete)))
+    if optional_seen:
+        warn(f"{feed}: optional detector(s) delivered a count and were summed: "
+             + ", ".join(sorted(optional_seen)))
     return rows
